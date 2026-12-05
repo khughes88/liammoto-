@@ -11,18 +11,17 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+      background: linear-gradient(to bottom, #0f0f0f 0%, #1a1a1a 50%, #0a0a0a 100%);
       color: #e0e0e0;
       overflow-x: hidden;
       font-size: 16px;
       line-height: 1.6;
-    }
-
-    html, body, #root {
-      height: 100%;
-      width: 100%;
     }
 
     /* Custom scrollbar */
@@ -43,26 +42,1554 @@
       background: linear-gradient(to bottom, #ff8c3a, #ffed4e);
     }
 
-    /* Mobile optimizations */
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        text-shadow: 0 0 10px rgba(255, 107, 26, 0.5);
+      }
+      50% {
+        text-shadow: 0 0 20px rgba(255, 107, 26, 0.8), 0 0 30px rgba(255, 215, 0, 0.6);
+      }
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% {
+        opacity: 0.8;
+        transform: scaleY(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scaleY(1.1);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.7;
+      }
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(to bottom, rgba(10, 10, 10, 0.95), rgba(26, 26, 26, 0.8));
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid;
+      border-image: linear-gradient(90deg, #ff6b1a, #ffd700, #ff6b1a) 1;
+      padding: 1rem 0;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      text-decoration: none;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .flame-icon {
+      color: #ff6b1a;
+      animation: flameFlicker 2s ease-in-out infinite;
+      filter: drop-shadow(0 0 8px rgba(255, 107, 26, 0.6));
+      font-size: 2rem;
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .logo-subtext {
+      font-size: 0.8rem;
+      color: #ffd700;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: #ff6b1a;
+      cursor: pointer;
+      font-size: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-toggle:hover {
+      transform: rotate(90deg);
+    }
+
+    .nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      animation: slideInRight 0.5s ease;
+    }
+
+    .nav a {
+      color: #e0e0e0;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #ff6b1a, #ffd700);
+      transition: width 0.3s ease;
+    }
+
+    .nav a:hover {
+      color: #ffd700;
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    .cta-btn {
+      background: linear-gradient(135deg, #ff6b1a 0%, #ffd700 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      padding: 0.75rem 1.5rem;
+      border: 2px solid #ff6b1a;
+      border-radius: 50px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .cta-btn:hover {
+      border-color: #ffd700;
+      box-shadow: 0 0 20px rgba(255, 107, 26, 0.5), inset 0 0 20px rgba(255, 107, 26, 0.2);
+    }
+
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0a0a0a 100%);
+      padding: 2rem;
+    }
+
+    .hero-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .flame-left, .flame-right {
+      position: absolute;
+      opacity: 0.15;
+      filter: blur(60px);
+      pointer-events: none;
+    }
+
+    .flame-left {
+      width: 400px;
+      height: 500px;
+      background: radial-gradient(ellipse at center, #ff6b1a, transparent 70%);
+      top: -100px;
+      left: -100px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .flame-right {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(ellipse at center, #ffd700, transparent 70%);
+      top: 50%;
+      right: -150px;
+      animation: fadeInUp 1.2s ease-out;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      z-index: 1;
+      align-items: center;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .hero-title {
+      font-size: 4rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 0;
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    .spark {
+      color: #ffd700;
+      animation: pulse 2s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: #b0b0b0;
+      line-height: 1.6;
+      margin: 0;
+      font-weight: 300;
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      animation: fadeInUp 1s ease-out 0.4s both;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      font-size: 1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff6b1a 0%, #ffd700 100%);
+      color: #000;
+      box-shadow: 0 10px 30px rgba(255, 107, 26, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(255, 107, 26, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-primary:active {
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #ffd700;
+      border: 2px solid #ff6b1a;
+      box-shadow: 0 0 20px rgba(255, 107, 26, 0.2);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 107, 26, 0.1);
+      border-color: #ffd700;
+      box-shadow: 0 0 30px rgba(255, 107, 26, 0.5);
+      transform: translateX(5px);
+    }
+
+    .hero-graphic {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: slideInRight 1s ease-out;
+    }
+
+    .motorcycle-silhouette {
+      width: 100%;
+      height: auto;
+      max-width: 500px;
+      position: relative;
+    }
+
+    .moto-svg {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 0 30px rgba(255, 107, 26, 0.3));
+      animation: flameFlicker 3s ease-in-out infinite;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: #ff6b1a;
+      font-size: 0.875rem;
+      animation: pulse 2s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    .scroll-dot {
+      width: 8px;
+      height: 8px;
+      background: #ff6b1a;
+      border-radius: 50%;
+      animation: fadeInUp 1s ease-in-out infinite;
+    }
+
+
+    /* Reviews Section */
+    .reviews {
+      padding: 6rem 2rem;
+      background: linear-gradient(to bottom, rgba(10, 10, 10, 0.5), rgba(26, 26, 26, 0.3));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reviews::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.1), transparent);
+      border-radius: 50%;
+      filter: blur(100px);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    .reviews-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .section-title {
+      font-size: 3rem;
+      font-weight: 900;
+      margin: 0 0 1rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    .title-icon {
+      color: #ff6b1a;
+      animation: flameFlicker 2s ease-in-out infinite;
+      font-size: 2.5rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.2rem;
+      color: #b0b0b0;
+      margin: 0;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+
+    .review-card {
+      background: linear-gradient(135deg, rgba(255, 107, 26, 0.05) 0%, rgba(255, 215, 0, 0.05) 100%);
+      border: 2px solid rgba(255, 107, 26, 0.3);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.8s ease-out both;
+      cursor: pointer;
+    }
+
+    .review-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 107, 26, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .review-card:hover::before {
+      left: 100%;
+    }
+
+    .review-card:hover {
+      border-color: #ff6b1a;
+      box-shadow: 0 0 30px rgba(255, 107, 26, 0.4), inset 0 0 20px rgba(255, 107, 26, 0.1);
+      transform: translateY(-10px);
+      background: linear-gradient(135deg, rgba(255, 107, 26, 0.15) 0%, rgba(255, 215, 0, 0.1) 100%);
+    }
+
+    .review-image {
+      position: relative;
+      width: 100%;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(255, 107, 26, 0.1), rgba(255, 215, 0, 0.1));
+      overflow: hidden;
+    }
+
+    .emoji {
+      font-size: 4rem;
+      z-index: 2;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .glow-effect {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255, 107, 26, 0.3), transparent);
+      animation: pulse 2s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    .review-card:hover .glow-effect {
+      opacity: 1;
+    }
+
+    .review-info {
+      position: relative;
+      z-index: 1;
+    }
+
+    .review-name {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin: 0 0 0.5rem 0;
+      color: #fff;
+      transition: color 0.3s ease;
+    }
+
+    .review-card:hover .review-name {
+      color: #ffd700;
+    }
+
+    .review-year {
+      font-size: 0.875rem;
+      color: #ff6b1a;
+      margin: 0 0 1rem 0;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .review-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .stars {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .star {
+      color: #b0b0b0;
+      transition: color 0.3s ease;
+    }
+
+    .star.filled {
+      color: #ffd700;
+      filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.8));
+    }
+
+    .rating-value {
+      font-weight: bold;
+      color: #ff6b1a;
+      font-size: 0.95rem;
+    }
+
+    .review-highlight {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffd700;
+      margin: 0.75rem 0;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .review-description {
+      font-size: 0.95rem;
+      color: #c0c0c0;
+      line-height: 1.6;
+      margin: 1rem 0;
+    }
+
+    .read-btn {
+      width: 100%;
+      margin-top: 1.5rem;
+      padding: 0.75rem;
+      background: linear-gradient(135deg, rgba(255, 107, 26, 0.3), rgba(255, 215, 0, 0.2));
+      border: 1px solid #ff6b1a;
+      color: #ffd700;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    .read-btn:hover {
+      background: linear-gradient(135deg, #ff6b1a, #ffd700);
+      color: #000;
+      box-shadow: 0 0 15px rgba(255, 107, 26, 0.5);
+      transform: translateY(-2px);
+    }
+
+
+    /* Merchandise Section */
+    .merchandise {
+      padding: 6rem 2rem;
+      background: linear-gradient(to bottom, rgba(10, 10, 10, 0.3), rgba(26, 26, 26, 0.5));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .merchandise::before {
+      content: '';
+      position: absolute;
+      bottom: -50%;
+      left: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 107, 26, 0.1), transparent);
+      border-radius: 50%;
+      filter: blur(100px);
+      animation: pulse 5s ease-in-out infinite;
+    }
+
+    .merch-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .merch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+
+    .merch-card {
+      background: linear-gradient(135deg, rgba(255, 107, 26, 0.08) 0%, rgba(255, 215, 0, 0.08) 100%);
+      border: 2px solid rgba(255, 107, 26, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      position: relative;
+      animation: fadeInUp 0.8s ease-out both;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .merch-card:hover {
+      border-color: #ff6b1a;
+      box-shadow: 0 0 40px rgba(255, 107, 26, 0.3), inset 0 0 20px rgba(255, 107, 26, 0.08);
+      transform: translateY(-15px);
+      background: linear-gradient(135deg, rgba(255, 107, 26, 0.12) 0%, rgba(255, 215, 0, 0.12) 100%);
+    }
+
+    .merch-image-container {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: linear-gradient(135deg, rgba(255, 107, 26, 0.1), rgba(255, 215, 0, 0.1));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .merch-image {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+
+    .merch-emoji {
+      font-size: 5rem;
+      animation: pulse 2s ease-in-out infinite;
+      transition: transform 0.4s ease;
+    }
+
+    .merch-card:hover .merch-emoji {
+      transform: scale(1.15) rotate(5deg);
+    }
+
+    .flame-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: linear-gradient(135deg, #ff6b1a, #ffd700);
+      padding: 8px;
+      border-radius: 50%;
+      color: #000;
+      font-weight: bold;
+      box-shadow: 0 0 15px rgba(255, 107, 26, 0.6);
+      animation: flameFlicker 2s ease-in-out infinite;
+      z-index: 3;
+      font-size: 1.2rem;
+    }
+
+    .merch-details {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .merch-name {
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin: 0 0 0.5rem 0;
+      color: #fff;
+      transition: color 0.3s ease;
+    }
+
+    .merch-card:hover .merch-name {
+      color: #ffd700;
+    }
+
+    .merch-color {
+      font-size: 0.85rem;
+      color: #ff6b1a;
+      margin: 0 0 0.75rem 0;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .merch-desc {
+      font-size: 0.9rem;
+      color: #c0c0c0;
+      line-height: 1.5;
+      margin: 0.5rem 0;
+      flex-grow: 1;
+    }
+
+    .merch-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 107, 26, 0.2);
+    }
+
+    .price-tag {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.25rem;
+      font-weight: bold;
+      color: #ffd700;
+      font-size: 1.5rem;
+    }
+
+    .price-tag .currency {
+      font-size: 1rem;
+      margin-top: 0.25rem;
+    }
+
+    .price-tag .amount {
+      font-size: 1.3rem;
+    }
+
+    .add-to-cart-btn {
+      background: linear-gradient(135deg, #ff6b1a, #ffd700);
+      color: #000;
+      border: none;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 0 15px rgba(255, 107, 26, 0.3);
+      font-size: 1.2rem;
+    }
+
+    .add-to-cart-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px rgba(255, 107, 26, 0.5);
+    }
+
+    .add-to-cart-btn:active {
+      transform: scale(0.95);
+    }
+
+    .cart-notification {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 2000;
+      animation: slideInRight 0.5s ease-out;
+    }
+
+    .cart-popup {
+      background: linear-gradient(135deg, #ff6b1a, #ffd700);
+      color: #000;
+      padding: 1rem 1.5rem;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-weight: bold;
+      box-shadow: 0 10px 40px rgba(255, 107, 26, 0.5);
+      animation: pulse 2s ease-in-out infinite;
+      font-size: 1rem;
+    }
+
+    .cart-count {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      min-width: 25px;
+      text-align: center;
+    }
+
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(to bottom, rgba(10, 10, 10, 0.5), #0a0a0a);
+      border-top: 2px solid;
+      border-image: linear-gradient(90deg, #ff6b1a, #ffd700, #ff6b1a) 1;
+      color: #e0e0e0;
+      padding: 4rem 2rem 2rem;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      margin-bottom: 3rem;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .footer-section {
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    .footer-section h4 {
+      font-size: 1.1rem;
+      margin: 0 0 1rem 0;
+      color: #ffd700;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .footer-section p {
+      color: #b0b0b0;
+      line-height: 1.6;
+      margin: 0.5rem 0;
+    }
+
+    .footer-text {
+      margin-bottom: 1rem;
+    }
+
+    .footer-section ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-section li {
+      margin: 0.75rem 0;
+      color: #c0c0c0;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section li:hover {
+      color: #ff6b1a;
+    }
+
+    .footer-section a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section a:hover {
+      color: #ffd700;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(255, 107, 26, 0.2), rgba(255, 215, 0, 0.2));
+      border: 1px solid #ff6b1a;
+      border-radius: 50%;
+      color: #ff6b1a;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      font-size: 1.3rem;
+    }
+
+    .social-link:hover {
+      background: linear-gradient(135deg, #ff6b1a, #ffd700);
+      color: #000;
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(255, 107, 26, 0.4);
+    }
+
+    .newsletter {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .newsletter input {
+      flex: 1;
+      padding: 0.75rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 107, 26, 0.3);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .newsletter input::placeholder {
+      color: #666;
+    }
+
+    .newsletter input:focus {
+      outline: none;
+      border-color: #ff6b1a;
+      box-shadow: 0 0 10px rgba(255, 107, 26, 0.3);
+    }
+
+    .newsletter button {
+      padding: 0.75rem 1.5rem;
+      background: linear-gradient(135deg, #ff6b1a, #ffd700);
+      color: #000;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    .newsletter button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(255, 107, 26, 0.4);
+    }
+
+    .footer-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 107, 26, 0.3), transparent);
+      margin: 2rem 0;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      color: #808080;
+      font-size: 0.95rem;
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+
+    .footer-bottom p {
+      margin: 0.5rem 0;
+    }
+
+    .flame {
+      animation: flameFlicker 2s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 1024px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .hero-title {
+        font-size: 3rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.1rem;
+      }
+    }
+
     @media (max-width: 768px) {
-      body {
-        font-size: 14px;
-        line-height: 1.5;
+      .menu-toggle {
+        display: block;
       }
 
-      h1, h2, h3, h4, h5, h6 {
-        word-break: break-word;
+      .nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: linear-gradient(to bottom, rgba(10, 10, 10, 0.98), rgba(26, 26, 26, 0.95));
+        padding: 1.5rem;
+        gap: 1rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
       }
 
-      img, svg {
-        max-width: 100%;
-        height: auto;
+      .nav.active {
+        max-height: 400px;
+      }
+
+      .header-container {
+        padding: 0 1rem;
+      }
+
+      .logo-text {
+        font-size: 1.1rem;
+      }
+
+      .logo-subtext {
+        font-size: 0.65rem;
+      }
+
+      .nav a {
+        font-size: 0.95rem;
+      }
+
+      .cta-btn {
+        padding: 0.65rem 1.25rem;
+        font-size: 0.85rem;
+      }
+
+      .hero {
+        min-height: 100vh;
+        padding: 1rem;
+        text-align: center;
+      }
+
+      .hero-title {
+        font-size: 1.75rem;
+        line-height: 1.2;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+      }
+
+      .hero-cta {
+        justify-content: center;
+        flex-direction: column;
+      }
+
+      .btn {
+        justify-content: center;
+        width: 100%;
+        padding: 0.875rem 1.5rem;
+        font-size: 0.95rem;
+      }
+
+      .flame-left, .flame-right {
+        display: none;
+      }
+
+      .motorcycle-silhouette {
+        max-width: 250px;
+      }
+
+      .scroll-indicator {
+        font-size: 0.75rem;
+      }
+
+      .reviews {
+        padding: 3rem 1rem;
+      }
+
+      .section-header {
+        margin-bottom: 2rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .title-icon {
+        font-size: 1.5rem;
+      }
+
+      .section-subtitle {
+        font-size: 0.95rem;
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .review-card {
+        padding: 1.5rem;
+      }
+
+      .review-image {
+        height: 120px;
+      }
+
+      .emoji {
+        font-size: 3rem;
+      }
+
+      .review-name {
+        font-size: 1.25rem;
+      }
+
+      .review-description {
+        font-size: 0.9rem;
+      }
+
+      .read-btn {
+        padding: 0.65rem;
+        font-size: 0.8rem;
+      }
+
+      .merchandise {
+        padding: 3rem 1rem;
+      }
+
+      .merch-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .merch-image-container {
+        height: 180px;
+      }
+
+      .merch-emoji {
+        font-size: 3.5rem;
+      }
+
+      .merch-details {
+        padding: 1.25rem;
+      }
+
+      .merch-name {
+        font-size: 1.1rem;
+      }
+
+      .price-tag {
+        font-size: 1.3rem;
+      }
+
+      .add-to-cart-btn {
+        padding: 0.65rem 0.85rem;
+        font-size: 1rem;
+      }
+
+      .cart-notification {
+        bottom: 1rem;
+        right: 1rem;
+      }
+
+      .cart-popup {
+        padding: 0.85rem 1.25rem;
+        font-size: 0.9rem;
+      }
+
+      .footer {
+        padding: 3rem 1rem 1.5rem;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .newsletter {
+        flex-direction: column;
+      }
+
+      .newsletter button {
+        width: 100%;
+      }
+
+      .social-links {
+        flex-wrap: wrap;
       }
     }
   </style>
 </head>
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
+
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <a href="#" class="logo">
+        <span class="flame-icon">🔥</span>
+        <span class="logo-text">LiaMoto</span>
+        <span class="logo-subtext">Reviews</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle">☰</button>
+
+      <nav class="nav" id="navMenu">
+        <a href="#reviews">Reviews</a>
+        <a href="#merch">Merchandise</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="cta-btn">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-background">
+      <div class="flame-left"></div>
+      <div class="flame-right"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1 class="hero-title">
+          <span class="spark">⚡</span> IGNITE YOUR RIDE <span class="spark">⚡</span>
+        </h1>
+        <p class="hero-subtitle">
+          Expert motorcycle reviews, legendary stories, and exclusive merch for riders who demand more
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="document.getElementById('reviews').scrollIntoView({behavior: 'smooth'})">
+            ⚡ Explore Reviews
+          </button>
+          <button class="btn btn-secondary" onclick="document.getElementById('merch').scrollIntoView({behavior: 'smooth'})">
+            Shop Merch →
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-graphic">
+        <div class="motorcycle-silhouette">
+          <svg viewBox="0 0 400 300" class="moto-svg">
+            <defs>
+              <linearGradient id="flameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color: #ff6b1a; stop-opacity: 1" />
+                <stop offset="100%" style="stop-color: #ffd700; stop-opacity: 1" />
+              </linearGradient>
+            </defs>
+            <!-- Wheels -->
+            <circle cx="80" cy="200" r="40" fill="none" stroke="url(#flameGrad)" stroke-width="3" />
+            <circle cx="320" cy="200" r="40" fill="none" stroke="url(#flameGrad)" stroke-width="3" />
+            <!-- Wheel spokes -->
+            <line x1="80" y1="160" x2="80" y2="240" stroke="url(#flameGrad)" stroke-width="2" />
+            <line x1="40" y1="200" x2="120" y2="200" stroke="url(#flameGrad)" stroke-width="2" />
+            <line x1="320" y1="160" x2="320" y2="240" stroke="url(#flameGrad)" stroke-width="2" />
+            <line x1="280" y1="200" x2="360" y2="200" stroke="url(#flameGrad)" stroke-width="2" />
+            <!-- Frame -->
+            <path d="M 120 180 L 280 180 L 260 100 L 140 120 Z" fill="none" stroke="url(#flameGrad)" stroke-width="3" />
+            <!-- Handlebars -->
+            <line x1="140" y1="120" x2="130" y2="80" stroke="url(#flameGrad)" stroke-width="3" />
+            <line x1="140" y1="120" x2="150" y2="80" stroke="url(#flameGrad)" stroke-width="3" />
+            <!-- Exhaust pipes with flames -->
+            <path d="M 240 180 Q 250 150 245 120" fill="none" stroke="url(#flameGrad)" stroke-width="2" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-dot"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section class="reviews" id="reviews">
+    <div class="reviews-container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="title-icon">⚡</span>
+          Legendary Rides Reviewed
+        </h2>
+        <p class="section-subtitle">Expert analysis of motorcycles that define the legend</p>
+      </div>
+
+      <div class="reviews-grid" id="reviewsGrid">
+        <!-- Reviews will be inserted here by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Merchandise Section -->
+  <section class="merchandise" id="merch">
+    <div class="merch-container">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="title-icon">🔥</span>
+          Legendary Merch
+        </h2>
+        <p class="section-subtitle">Wear your passion. Ride with pride.</p>
+      </div>
+
+      <div class="merch-grid" id="merchGrid">
+        <!-- Products will be inserted here by JavaScript -->
+      </div>
+    </div>
+
+    <div id="cartNotification" class="cart-notification" style="display: none;">
+      <div class="cart-popup">
+        <span>🛒 Added to cart!</span>
+        <span class="cart-count" id="cartCount">1</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>LiaMoto Graphics</h4>
+          <p>Celebrating motorcycle culture with legendary reviews and exclusive merchandise.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="GitHub">🔗</a>
+            <a href="#" class="social-link" aria-label="Email">✉️</a>
+            <a href="#" class="social-link" aria-label="Twitter">⚡</a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#merch">Merchandise</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Contact Info</h4>
+          <ul>
+            <li>Email: hello@liammoto.com</li>
+            <li>Phone: (555) 123-4567</li>
+            <li>Location: Rev City, USA</li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Newsletter</h4>
+          <p class="footer-text">Get the latest reviews and exclusive offers.</p>
+          <div class="newsletter">
+            <input type="email" placeholder="Your email" />
+            <button>Subscribe</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 LiaMoto Graphics. All rights reserved. <span class="flame">🔥</span></p>
+        <p>Built with passion for motorcycle enthusiasts.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Data
+    const reviewsData = [
+      {
+        id: 1,
+        name: 'Harley-Davidson Street 750',
+        year: 2024,
+        rating: 4.8,
+        image: '🏍️',
+        description: 'Raw power meets urban agility. This beast delivers legendary performance.',
+        highlight: 'Pure American Thunder'
+      },
+      {
+        id: 2,
+        name: 'Kawasaki Ninja H2 SX SE',
+        year: 2024,
+        rating: 4.9,
+        image: '⚡',
+        description: 'Supercharged performance for those who crave extreme speed and control.',
+        highlight: 'Hyperbike Excellence'
+      },
+      {
+        id: 3,
+        name: 'Ducati Panigale V4',
+        year: 2024,
+        rating: 4.7,
+        image: '🔥',
+        description: 'Italian engineering meets cutting-edge technology. Designed for speed demons.',
+        highlight: 'Racing DNA'
+      },
+      {
+        id: 4,
+        name: 'BMW S1000RR',
+        year: 2024,
+        rating: 4.9,
+        image: '🌪️',
+        description: 'German precision and performance. Built for the track and the street.',
+        highlight: 'Precision Engineering'
+      },
+    ];
+
+    const merchData = [
+      {
+        id: 1,
+        name: 'Flame Jersey',
+        price: 49.99,
+        image: '👕',
+        color: 'Red/Yellow',
+        description: 'High-performance riding jersey with flame graphics'
+      },
+      {
+        id: 2,
+        name: 'Leather Jacket',
+        price: 199.99,
+        image: '🧥',
+        color: 'Black/Orange',
+        description: 'Premium leather jacket with custom branding'
+      },
+      {
+        id: 3,
+        name: 'Helmet Stickers Pack',
+        price: 12.99,
+        image: '🚲',
+        color: 'Multi',
+        description: 'High-quality vinyl stickers featuring flames and logos'
+      },
+      {
+        id: 4,
+        name: 'Riding Gloves',
+        price: 79.99,
+        image: '🧤',
+        color: 'Black/Red',
+        description: 'Protective gloves with premium grip and durability'
+      },
+      {
+        id: 5,
+        name: 'Trucker Cap',
+        price: 34.99,
+        image: '🧢',
+        color: 'Black',
+        description: 'Classic trucker cap with embroidered flame logo'
+      },
+      {
+        id: 6,
+        name: 'Technical Hoodie',
+        price: 89.99,
+        image: '🏷️',
+        color: 'Charcoal',
+        description: 'Performance hoodie for the modern rider'
+      },
+    ];
+
+    // Render Reviews
+    function renderReviews() {
+      const container = document.getElementById('reviewsGrid');
+      container.innerHTML = reviewsData.map((review, index) => {
+        const stars = Array(5).fill(0).map((_, i) =>
+          i < Math.floor(review.rating) ? '★' : '☆'
+        ).join('');
+        return `
+          <div class="review-card" style="animation-delay: ${index * 0.1}s">
+            <div class="review-image">
+              <span class="emoji">${review.image}</span>
+              <div class="glow-effect"></div>
+            </div>
+            <div class="review-info">
+              <h3 class="review-name">${review.name}</h3>
+              <p class="review-year">${review.year}</p>
+              <div class="review-rating">
+                <div class="stars">${stars}</div>
+                <span class="rating-value">${review.rating}</span>
+              </div>
+              <p class="review-highlight">${review.highlight}</p>
+              <p class="review-description">${review.description}</p>
+              <button class="read-btn">Read Full Review →</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Render Merchandise
+    function renderMerch() {
+      const container = document.getElementById('merchGrid');
+      container.innerHTML = merchData.map((item, index) => `
+        <div class="merch-card" style="animation-delay: ${index * 0.08}s">
+          <div class="merch-image-container">
+            <div class="merch-image">
+              <span class="merch-emoji">${item.image}</span>
+            </div>
+            <div class="flame-badge">🔥</div>
+          </div>
+          <div class="merch-details">
+            <h3 class="merch-name">${item.name}</h3>
+            <p class="merch-color">${item.color}</p>
+            <p class="merch-desc">${item.description}</p>
+            <div class="merch-footer">
+              <div class="price-tag">
+                <span class="currency">$</span>
+                <span class="amount">${item.price}</span>
+              </div>
+              <button class="add-to-cart-btn" onclick="addToCart('${item.name}')">🛒</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Cart notification
+    let cartCount = 0;
+    function addToCart(itemName) {
+      cartCount++;
+      const notification = document.getElementById('cartNotification');
+      const count = document.getElementById('cartCount');
+      count.textContent = cartCount;
+      notification.style.display = 'block';
+
+      setTimeout(() => {
+        cartCount--;
+        if (cartCount === 0) {
+          notification.style.display = 'none';
+        }
+      }, 2000);
+    }
+
+    // Mobile menu toggle
+    document.getElementById('menuToggle').addEventListener('click', function() {
+      const nav = document.getElementById('navMenu');
+      nav.classList.toggle('active');
+    });
+
+    // Close menu when link is clicked
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navMenu').classList.remove('active');
+      });
+    });
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderReviews();
+      renderMerch();
+    });
+  </script>
+
 </body>
 </html>
