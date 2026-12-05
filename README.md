@@ -1,4 +1,4 @@
-# 🏍️ LiaMoto Graphics - Motorcycle Reviews & Merchandise
+# 🏍️ Liammoto - Motorcycle Reviews & Merchandise
 
 A modern, reactive React site celebrating motorcycle culture with legendary reviews and exclusive merchandise. Built with cutting-edge styling inspired by motorcycle legends, featuring flames, red, and gold colors on a dark background.
 

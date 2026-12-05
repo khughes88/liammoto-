@@ -1,5 +1,5 @@
 import React from 'react'
-import { Github, Mail, Zap } from 'lucide-react'
+import { GitBranch, Mail, Zap } from 'lucide-react'
 import './Footer.css'
 
 export default function Footer() {
@@ -12,7 +12,7 @@ export default function Footer() {
             <p>Celebrating motorcycle culture with legendary reviews and exclusive merchandise.</p>
             <div className="social-links">
               <a href="#" className="social-link" aria-label="GitHub">
-                <Github size={24} />
+                <GitBranch size={24} />
               </a>
               <a href="#" className="social-link" aria-label="Email">
                 <Mail size={24} />
