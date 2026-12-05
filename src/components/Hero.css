@@ -1,0 +1,227 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0a0a0a 100%);
+  padding: 2rem;
+}
+
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.flame-left, .flame-right {
+  position: absolute;
+  opacity: 0.15;
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.flame-left {
+  width: 400px;
+  height: 500px;
+  background: radial-gradient(ellipse at center, #ff6b1a, transparent 70%);
+  top: -100px;
+  left: -100px;
+  animation: fadeInUp 1s ease-out;
+}
+
+.flame-right {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(ellipse at center, #ffd700, transparent 70%);
+  top: 50%;
+  right: -150px;
+  animation: fadeInUp 1.2s ease-out;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  z-index: 1;
+  align-items: center;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1.1;
+  margin: 0;
+  animation: glow 3s ease-in-out infinite;
+}
+
+.hero-title .spark {
+  color: #ffd700;
+  animation: pulse 2s ease-in-out infinite;
+  display: inline-block;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: #b0b0b0;
+  line-height: 1.6;
+  margin: 0;
+  font-weight: 300;
+  animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  animation: fadeInUp 1s ease-out 0.4s both;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ff6b1a 0%, #ffd700 100%);
+  color: #000;
+  box-shadow: 0 10px 30px rgba(255, 107, 26, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(255, 107, 26, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary:active {
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #ffd700;
+  border: 2px solid #ff6b1a;
+  box-shadow: 0 0 20px rgba(255, 107, 26, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 107, 26, 0.1);
+  border-color: #ffd700;
+  box-shadow: 0 0 30px rgba(255, 107, 26, 0.5);
+  transform: translateX(5px);
+}
+
+.hero-graphic {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: slideInRight 1s ease-out;
+}
+
+.motorcycle-silhouette {
+  width: 100%;
+  height: auto;
+  max-width: 500px;
+  position: relative;
+}
+
+.moto-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 30px rgba(255, 107, 26, 0.3));
+  animation: flameFlicker 3s ease-in-out infinite;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: #ff6b1a;
+  font-size: 0.875rem;
+  animation: pulse 2s ease-in-out infinite;
+  z-index: 1;
+}
+
+.scroll-dot {
+  width: 8px;
+  height: 8px;
+  background: #ff6b1a;
+  border-radius: 50%;
+  animation: fadeInUp 1s ease-in-out infinite;
+}
+
+@media (max-width: 1024px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-title {
+    font-size: 3rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-cta {
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .btn {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .flame-left, .flame-right {
+    display: none;
+  }
+
+  .motorcycle-silhouette {
+    max-width: 300px;
+  }
+}
