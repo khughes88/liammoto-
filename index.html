@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Independent motorcycle reviews, honest road tests, and gear for the ride. Welcome to LiamMoto."
+    />
+    <meta name="theme-color" content="#111210" />
+    <title>LiamMoto — Reviews for the ride</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#home" aria-label="LiamMoto home">
+        LIAM<span>MOTO</span><i aria-hidden="true">®</i>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span class="sr-only">Toggle navigation</span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#reviews">Reviews</a>
+        <a href="#garage">The garage</a>
+        <a href="#merch">Merch</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="header-cta" href="#reviews">Find your next ride <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-backdrop" role="img" aria-label="Motorcycle on a winding mountain road"></div>
+        <div class="hero-grain" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-line"></span> No fluff. Just the ride.</p>
+          <h1>BUILT TO RIDE.<br /><span>REVIEWED</span> TO THE<br />LAST BOLT.</h1>
+          <p class="hero-copy">
+            Real-world motorcycle reviews, proper road tests, and the gear we actually ride in.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#reviews">Explore the reviews <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#about"><span class="play-icon" aria-hidden="true">▶</span> Meet Liam</a>
+          </div>
+        </div>
+        <div class="hero-caption"><span>01 / 04</span><span>THE LONG WAY HOME — NORTH WALES</span></div>
+        <a class="scroll-cue" href="#reviews" aria-label="Scroll to latest reviews"><span></span> SCROLL TO EXPLORE</a>
+        <div class="hero-stamp" aria-hidden="true"><span>RIDE</span><b>✳</b><span>REPEAT</span></div>
+      </section>
+
+      <section class="stats-strip" aria-label="LiamMoto at a glance">
+        <div><strong>100%</strong><span>Independent opinions</span></div>
+        <div><strong>0</strong><span>Paid-for verdicts</span></div>
+        <div><strong>ALL</strong><span>Throttle. No filler.</span></div>
+        <p>FOR RIDERS, <span>BY RIDERS.</span></p>
+      </section>
+
+      <section class="section reviews-section" id="reviews">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Out in the wild</p>
+            <h2>FRESH FROM<br /><span>THE GARAGE.</span></h2>
+          </div>
+          <a class="text-link section-link" href="#garage">All reviews <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="review-grid">
+          <article class="review-card review-card-feature">
+            <a class="review-image image-adventure" href="#garage" aria-label="Read the Triumph Tiger 900 review">
+              <span class="card-tag">LONG-TERM TEST</span>
+              <span class="image-number">01</span>
+            </a>
+            <div class="review-meta"><span>ADVENTURE</span><span>12 MIN READ</span></div>
+            <h3>Triumph Tiger 900 Rally Pro</h3>
+            <p>Three thousand miles, one very muddy Wales. The good, the bad, and the brilliant.</p>
+            <a class="card-link" href="#garage">Read the review <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="review-card">
+            <a class="review-image image-retro" href="#garage" aria-label="Read the Honda CB650R review">
+              <span class="card-tag">FIRST RIDE</span>
+              <span class="image-number">02</span>
+            </a>
+            <div class="review-meta"><span>NAKED</span><span>8 MIN READ</span></div>
+            <h3>Honda CB650R</h3>
+            <p>Four cylinders, one very good argument for keeping things simple.</p>
+            <a class="card-link" href="#garage">Read the review <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="review-card">
+            <a class="review-image image-sport" href="#garage" aria-label="Read the Ducati Panigale V2 review">
+              <span class="card-tag">ROAD TEST</span>
+              <span class="image-number">03</span>
+            </a>
+            <div class="review-meta"><span>SPORT</span><span>10 MIN READ</span></div>
+            <h3>Ducati Panigale V2</h3>
+            <p>Big-bike attitude. A back road that doesn't need a pit crew.</p>
+            <a class="card-link" href="#garage">Read the review <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="garage-callout" id="garage">
+        <div class="garage-photo" role="img" aria-label="Motorcycle parked at a mountain overlook"></div>
+        <div class="garage-content">
+          <p class="eyebrow"><span class="eyebrow-line"></span> No dyno queens here</p>
+          <h2>THE ROAD<br />IS THE <span>REVIEW.</span></h2>
+          <p>Commuting. B-roads. The long way round. We put bikes where they belong and tell you exactly what they're like to live with.</p>
+          <a class="button button-outline" href="#reviews">See how we test <span aria-hidden="true">↗</span></a>
+        </div>
+        <span class="garage-mark" aria-hidden="true">LM—01</span>
+      </section>
+
+      <section class="section merch-section" id="merch">
+        <div class="section-heading merch-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Made for the miles</p>
+            <h2>GEAR UP.<br /><span>GET OUT.</span></h2>
+          </div>
+          <p class="merch-intro">Everyday kit for people who'd rather be on the bike. Designed by riders, worn everywhere.</p>
+        </div>
+        <div class="merch-grid">
+          <a href="#newsletter" class="merch-card merch-tee">
+            <span class="merch-label">THE CLASSIC TEE <b>£28</b></span>
+            <span class="tee-graphic" aria-hidden="true">LIAM<br /><small>MOTO / EST. MMXIX</small></span>
+            <span class="merch-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="#newsletter" class="merch-card merch-cap">
+            <span class="merch-label">GARAGE CAP <b>£24</b></span>
+            <span class="cap-graphic" aria-hidden="true"><span>LM</span></span>
+            <span class="merch-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="#newsletter" class="merch-card merch-hoodie">
+            <span class="merch-label">THE LAYERS HOODIE <b>£54</b></span>
+            <span class="hoodie-graphic" aria-hidden="true">RIDE<br /><small>YOUR OWN WAY</small></span>
+            <span class="merch-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p class="merch-note">A little something for your next big adventure. <a href="#newsletter">Shop the collection ↗</a></p>
+      </section>
+
+      <section class="about-section" id="about">
+        <div class="about-photo" role="img" aria-label="Liam getting ready for a ride"></div>
+        <div class="about-content">
+          <p class="eyebrow"><span class="eyebrow-line"></span> The person behind the helmet</p>
+          <h2>HEY, I'M<br /><span>LIAM.</span></h2>
+          <p>Bike obsessive. Occasional mechanic. Always taking the scenic route. LiamMoto is my corner of the internet for honest reviews and the good stuff that comes with riding.</p>
+          <a class="text-link" href="#newsletter">Come along for the ride <span aria-hidden="true">↗</span></a>
+        </div>
+        <span class="about-side-note">EST. FOR THE LOVE OF IT — 2019</span>
+      </section>
+
+      <section class="newsletter-section" id="newsletter">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> The occasional dispatch</p>
+          <h2>GOOD RIDES.<br /><span>GOOD READS.</span></h2>
+          <p>New reviews, ride notes, and the odd bit of gear. Straight to your inbox, never the spam folder.</p>
+        </div>
+        <form class="newsletter-form">
+          <label for="email">YOUR EMAIL ADDRESS</label>
+          <div class="input-row">
+            <input id="email" name="email" type="email" placeholder="rider@example.com" autocomplete="email" required />
+            <button type="submit" aria-label="Subscribe to the newsletter">JOIN <span aria-hidden="true">↗</span></button>
+          </div>
+          <p class="form-message" aria-live="polite">No spam. Unsubscribe whenever.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-wordmark" href="#home">LIAM<span>MOTO</span><i aria-hidden="true">®</i></a>
+      <p>BUILT TO RIDE. <span>BUILT FOR RIDERS.</span></p>
+      <div class="footer-links"><a href="#reviews">Reviews</a><a href="#merch">Merch</a><a href="#about">Instagram ↗</a></div>
+      <small>© 2025 LIAMMOTO. RIDE SAFE OUT THERE.</small>
+    </footer>
+  </body>
+</html>
