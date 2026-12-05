@@ -128,7 +128,7 @@
     right: 0;
     flex-direction: column;
     background: linear-gradient(to bottom, rgba(10, 10, 10, 0.98), rgba(26, 26, 26, 0.95));
-    padding: 2rem;
+    padding: 1.5rem;
     gap: 1rem;
     max-height: 0;
     overflow: hidden;
@@ -144,6 +144,19 @@
   }
 
   .logo-text {
-    font-size: 1.25rem;
+    font-size: 1.1rem;
+  }
+
+  .logo-subtext {
+    font-size: 0.65rem;
+  }
+
+  .nav a {
+    font-size: 0.95rem;
+  }
+
+  .cta-btn {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.85rem;
   }
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LiaMoto Graphics - Motorcycle Reviews & Merch</title>
+  <title>LiaMoto - Expert Motorcycle Reviews & Exclusive Merchandise</title>
   <style>
     * {
       margin: 0;
@@ -16,6 +16,8 @@
       background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
       color: #e0e0e0;
       overflow-x: hidden;
+      font-size: 16px;
+      line-height: 1.6;
     }
 
     html, body, #root {
@@ -39,6 +41,23 @@
 
     ::-webkit-scrollbar-thumb:hover {
       background: linear-gradient(to bottom, #ff8c3a, #ffed4e);
+    }
+
+    /* Mobile optimizations */
+    @media (max-width: 768px) {
+      body {
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        word-break: break-word;
+      }
+
+      img, svg {
+        max-width: 100%;
+        height: auto;
+      }
     }
   </style>
 </head>

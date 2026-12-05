@@ -223,15 +223,55 @@
 
 @media (max-width: 768px) {
   .reviews {
-    padding: 4rem 1rem;
+    padding: 3rem 1rem;
+  }
+
+  .section-header {
+    margin-bottom: 2rem;
   }
 
   .section-title {
-    font-size: 2rem;
+    font-size: 1.5rem;
     flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .title-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .section-subtitle {
+    font-size: 0.95rem;
   }
 
   .reviews-grid {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    padding: 1.5rem;
+  }
+
+  .review-image {
+    height: 120px;
+  }
+
+  .emoji {
+    font-size: 3rem;
+  }
+
+  .review-name {
+    font-size: 1.25rem;
+  }
+
+  .review-description {
+    font-size: 0.9rem;
+  }
+
+  .read-btn {
+    padding: 0.65rem;
+    font-size: 0.8rem;
   }
 }

@@ -11,7 +11,7 @@ export default function Header() {
         <div className="logo">
           <Flame className="flame-icon" size={32} />
           <span className="logo-text">LiaMoto</span>
-          <span className="logo-subtext">Graphics</span>
+          <span className="logo-subtext">Reviews</span>
         </div>
 
         <button className="menu-toggle" onClick={() => setIsOpen(!isOpen)}>

@@ -259,19 +259,61 @@
 
 @media (max-width: 768px) {
   .merchandise {
-    padding: 4rem 1rem;
+    padding: 3rem 1rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .title-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .section-subtitle {
+    font-size: 0.95rem;
   }
 
   .merch-grid {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .merch-image-container {
+    height: 180px;
   }
 
   .merch-emoji {
     font-size: 3.5rem;
   }
 
+  .merch-details {
+    padding: 1.25rem;
+  }
+
+  .merch-name {
+    font-size: 1.1rem;
+  }
+
+  .price-tag {
+    font-size: 1.3rem;
+  }
+
+  .add-to-cart-btn {
+    padding: 0.65rem 0.85rem;
+    font-size: 0.85rem;
+  }
+
   .cart-notification {
     bottom: 1rem;
     right: 1rem;
+  }
+
+  .cart-popup {
+    padding: 0.85rem 1.25rem;
+    font-size: 0.9rem;
   }
 }
